@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Einfacher Zähler</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #f3f4f6;
+      color: #111827;
+      padding: 16px;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 360px;
+      background: #ffffff;
+      border-radius: 14px;
+      padding: 28px 24px;
+      text-align: center;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.06);
+    }
+
+    h1 {
+      font-size: 1.3rem;
+      margin-bottom: 8px;
+    }
+
+    p {
+      font-size: 0.9rem;
+      color: #cb1010;
+      margin-bottom: 20px;
+    }
+
+    .zahl {
+      font-size: 3.5rem;
+      font-weight: 700;
+      margin-bottom: 24px;
+      color: #2563eb;
+    }
+
+    .buttons {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+    }
+
+    button {
+      padding: 10px 18px;
+      font-size: 1rem;
+      font-weight: 600;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .plus {
+      background: #1eff00;
+      color: #ffffff;
+    }
+
+    .plus:hover {
+      background: #04ff00;
+    }
+
+    .minus {
+      background: #e5e7eb;
+      color: #111827;
+    }
+
+    .minus:hover {
+      background: #d1d5db;
+    }
+
+    .reset {
+      background: #fef2f2;
+      color: #dc2626;
+    }
+
+    .reset:hover {
+      background: #fee2e2;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Mein Klick-Zähler</h1>
+    <p id="status">Noch bei 0 – leg los!</p>
+    <div class="zahl" id="zahl">0</div>
+
+    <div class="buttons">
+      <button class="minus" id="minusBtn">-1</button>
+      <button class="reset" id="resetBtn">Reset</button>
+      <button class="plus" id="plusBtn">+1</button>
+    </div>
+  </div>
+
+  <script>
+    let zaehler = 0;
+
+    const zahlEl = document.getElementById("zahl");
+    const statusEl = document.getElementById("status");
+    const plusBtn = document.getElementById("plusBtn");
+    const minusBtn = document.getElementById("minusBtn");
+    const resetBtn = document.getElementById("resetBtn");
+
+    function aktualisieren() {
+      zahlEl.textContent = zaehler;
+
+      if (zaehler === 0) {
+        statusEl.textContent = "Noch bei 0 – leg los!";
+      } else if (zaehler >= 10) {
+        statusEl.textContent = "Stark! 10 oder mehr erreicht.";
+      } else {
+        statusEl.textContent = `Aktueller Stand: ${zaehler}`;
+      }
+    }
+
+    plusBtn.addEventListener("click", () => {
+      zaehler += 1;
+      aktualisieren();
+    });
+
+    minusBtn.addEventListener("click", () => {
+      if (zaehler > 0) {
+        zaehler -= 1;
+        aktualisieren();
+      }
+    });
+
+    resetBtn.addEventListener("click", () => {
+      zaehler = 0;
+      aktualisieren();
+    });
+  </script>
+</body>
+</html>
